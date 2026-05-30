@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const categories = [
   { id: 1, title: 'Modern', image: './src/assets/images/Cate1.jpg' },
@@ -8,6 +9,12 @@ const categories = [
 ];
 
 const Categories = () => {
+  const navigate = useNavigate();
+  const handleCategoryClick = (title) => {
+    // This updates the URL to /shop?category=Men
+    <button onClick={() => navigate('/shop?category=Men')}>Men</button>
+  };
+
   return (
     <section className="py-12 px-6 text-center">
       <div class="bg-[gray]/10 py-2 mb-10 ">

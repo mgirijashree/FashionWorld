@@ -1,77 +1,78 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { FaHeart } from 'react-icons/fa';
+import { products, categories } from '../data';
 import { useWishlist } from '../context/WishlistContext';
-import { categories } from '../data';
 import Button from '../components/Button';
 
-export default function ProductsPage({ products }) {
-  const [selectedCategory, setSelectedCategory] = useState('All');
+export default function ProductsPage() {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { addToWishlist, wishlist } = useWishlist();
 
-  // Filter products based on category
-  const filteredProducts = selectedCategory === 'All' 
-    ? products 
-    : products.filter(p => p.category === selectedCategory);
+  const categoryParam = searchParams.get('category') || 'All';
+
+  const filteredProducts = useMemo(() => {
+    if (categoryParam === 'All') return products;
+    return products.filter((p) => p.category === categoryParam);
+  }, [categoryParam]);
 
   return (
-    <div className="p-8">
-      {/* Category Navigation */}
-      <div className="flex gap-6 mb-10">
-        {categories.map((cat) => (
-          <button 
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`text-xl ${selectedCategory === cat ? "border-b-2 border-black font-bold" : "text-gray-400"}`}
-          >
-            {cat}/
-          </button>
-        ))}
-      </div>
+    <div className="container mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
+      
+      {/* LEFT SIDEBAR: Categories & Size */}
+      <aside className="w-full border rounded md:w-64 flex-shrink-0">
+        <h2 className="text-3xl font-bold mb-6">Categories</h2>
+        <div className="flex flex-col gap-3  mb-10">
+          {['All', 'Men', 'Women', 'Kids'].map((cat) => (
+            <button key={cat} className="text-left text-center text-xl text-gray-600 hover:text-black">
+              {cat}
+            </button>
+          ))}
+        </div>
+        
+        <h2 className="text-2xl font-bold mb-6">Size</h2>
+        <div className="grid grid-cols-2 gap-3">
+          {['S', 'L', 'M', 'XL','XXL','3XL'].map(size => (
+            <button key={size} className="border p-4 text-center hover:bg-gray-100">{size}</button>
+          ))}
+        </div>
+      </aside>
 
-      {/* Product Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {filteredProducts.map((product) => (
-          <div key={product.id} className="relative group">
-            
-            {/* Image Container with Blur effect on hover */}
-            <div className="relative w-[400px] h-[450px] overflow-hidden rounded-2xl">
-              <img 
-                src={product.image} 
-                alt={product.name} 
-                className="w-full h-full object-cover transition-all duration-300 group-hover:blur-sm" 
-              />
-              
-              {/* Overlay: Visible only on hover */}
-              <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center">
-                <Button 
-                  onClick={() => navigate(`/product/${product.id}`)}
-                  className="w-full py-3"
-                >
+      {/* RIGHT CONTENT: Top Nav & Product Grid */}
+      <main className="flex-grow">
+        {/* Top Category Navigation */}
+        <div className="flex flex-wrap gap-6 mb-10 border-b pb-4">
+          {categories.map((cat) => (
+            <button 
+              key={cat}
+              onClick={() => cat === 'All' ? setSearchParams({}) : setSearchParams({ category: cat })}
+              className={`text-xl ${categoryParam === cat ? "font-bold text-black" : "text-gray-400"}`}
+            >
+              {cat}/
+            </button>
+          ))}
+        </div>
+
+        {/* 3-Column Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProducts.map((product) => (
+            <div key={product.id} className="group w-full">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100">
+                <img src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Button onClick={() => navigate(`/product/${product.id}`)} className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
                   Buy Now
                 </Button>
               </div>
-
-              {/* Wishlist Button */}
-                <Button 
-                  variant="wishlist" 
-                  className="absolute top-4 right-4 z-20"
-                  onClick={() => addToWishlist(product)}
-                >
-                  <FaHeart className={wishlist.find(i => i.id === product.id) ? "text-red-500" : "text-gray-700"} />
-                </Button>
+              <div className="mt-4">
+                <h3 className="font-bold">{product.name}</h3>
+                <p className="text-gray-500">{product.category}</p>
+                <p className="font-bold">{product.price}</p>
+              </div>
             </div>
-
-            {/* Product Info */}
-            <div className="mt-4">
-              <h3 className="font-bold text-lg">{product.name}</h3>
-              <p className="text-gray-500">{product.category}</p>
-              <p className="font-bold mt-1">{product.price}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </main>
     </div>
   );
 }

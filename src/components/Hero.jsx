@@ -1,6 +1,10 @@
 import Button from '../components/Button';
+import { useNavigate } from 'react-router-dom';
 
 function Hero() {
+
+    const navigate = useNavigate();
+    
   return (
     <section className="grid md:grid-cols-2 items-center px-6 md:px-12 py-10 ">
       
@@ -15,9 +19,14 @@ function Hero() {
           designed for the modern connoisseur.
         </p>
 
-        <Button onClick={() => navigate('/categories')} className="px-8 py-4 text-xl">
-          Go To Shop
-        </Button>
+        <div className="mt-8">
+          <Button
+            onClick={() => navigate('/checkout')}
+            className="px-8 py-4 text-xl"
+          >
+            Go To Shop
+          </Button>
+        </div>
       </div>
 
       {/* Right Images: Hidden on mobile, shown on md screens and up */}

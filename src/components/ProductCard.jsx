@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
-import { CartContext } from '../context/CartContext';
+import {useCart} from '../context/CartContext';
 
 function ProductCard({ product }) {
-  const { addToCart } = useContext(CartContext);
+  const { addToCart } = useCart;
 
   return (
     <div className="p-4 border rounded">
@@ -12,7 +12,7 @@ function ProductCard({ product }) {
       
       <button 
         onClick={() => addToCart(product)}
-        className="bg-blue-600 text-white px-4 py-2 rounded"
+        className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors"
       >
         Add to Cart
       </button>

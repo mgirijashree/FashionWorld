@@ -1,5 +1,6 @@
 import React from 'react';
 import { Star } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const products = [
   { id: 1, title: 'T-Shirt', price: '$250', desc: 'Cotton Cloths for Summer', img: './src/assets/images/Cate5.jpg' },
@@ -9,6 +10,9 @@ const products = [
 ];
 
 const Trending = () => {
+
+   const navigate = useNavigate();
+   
   return (
     <section className="py-16 px-6">
       {/* Product Grid */}
@@ -32,7 +36,11 @@ const Trending = () => {
                 </div>
                 <div className="text-right">
                   <p className="text-lg font-bold mb-2">{product.price}</p>
-                  <button className="bg-[#ff6f61] px-8 py-2 text-white rounded-lg text-xl font-medium hover:bg-[#e65a4d] transition-colors">
+                  
+                  <button
+                    onClick={() => navigate('/checkout')}
+                    className="bg-[#ff6f61] px-8 py-2 text-white rounded-lg text-xl font-medium hover:bg-[#e65a4d] transition-colors"
+                  >
                     Buy Now
                   </button>
                 </div>

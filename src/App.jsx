@@ -12,6 +12,7 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import Cart from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage.jsx';
+import Shop from './pages/Shop';
 
 export default function App() {
   // DECLARE the state here correctly
@@ -26,6 +27,7 @@ export default function App() {
             <main className="flex-grow">
               <Routes>
                 <Route path="/" element={<Home />} />
+               <Route path="/shop" element={<Shop />} />
                 {/* Now productList is defined and passed as a prop */}
                 <Route path="/categories" element={<ProductsPage products={productList} />} />
                 <Route path="/product/:id" element={<ProductDetails />} />
